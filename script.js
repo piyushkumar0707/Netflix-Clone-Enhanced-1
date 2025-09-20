@@ -1,3 +1,25 @@
+// Hamburger menu for mobile navigation
+document.addEventListener('DOMContentLoaded', function () {
+  const hamburger = document.getElementById('hamburger-menu');
+  const mobileNav = document.getElementById('mobile-nav-overlay');
+  if (hamburger && mobileNav) {
+    hamburger.addEventListener('click', function () {
+      mobileNav.classList.toggle('active');
+    });
+    // Close overlay when clicking outside nav content
+    mobileNav.addEventListener('click', function (e) {
+      if (e.target === mobileNav) {
+        mobileNav.classList.remove('active');
+      }
+    });
+    // Accessibility: close on Escape key
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        mobileNav.classList.remove('active');
+      }
+    });
+  }
+});
 const faqs = document.querySelectorAll(".faqbox")
 faqs.forEach((faq) => {
   faq.addEventListener("click", () => {

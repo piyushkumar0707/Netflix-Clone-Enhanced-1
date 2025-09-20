@@ -1,3 +1,162 @@
+@media (max-width: 480px) {
+  .btn, .btn-red, .btn-red-sm {
+    min-height: 48px;
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 8px;
+    touch-action: manipulation;
+  }
+  .hamburger-menu {
+    width: 32px;
+    height: 26px;
+    gap: 4px;
+    touch-action: manipulation;
+  }
+  .mobile-nav-links a {
+    font-size: 1.6rem;
+    padding: 18px 30px;
+    margin: 8px 0;
+    border-radius: 8px;
+    touch-action: manipulation;
+  }
+  .faq-plus-icon {
+    min-width: 44px;
+    height: 44px;
+    font-size: 2rem !important;
+    touch-action: manipulation;
+  }
+}
+@media (max-width: 900px) {
+  .faq {
+    padding: 40px 15px !important;
+  }
+  .faq h2 {
+    font-size: clamp(1.8rem, 6vw, 2.5rem) !important;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+  .faqbox {
+    margin-bottom: 15px !important;
+    border-radius: 8px !important;
+  }
+  .faq-header {
+    padding: 20px 15px !important;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .faq-header .question {
+    font-size: clamp(1rem, 4vw, 1.2rem) !important;
+    line-height: 1.3;
+    padding-right: 15px;
+  }
+  .faq-plus-icon {
+    font-size: 1.8rem !important;
+    min-width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+  }
+  .faq-header:hover .faq-plus-icon {
+    background: rgba(229, 9, 20, 0.2);
+    transform: scale(1.1);
+  }
+  .answer {
+    padding: 20px 15px !important;
+    font-size: clamp(0.95rem, 3.5vw, 1.1rem) !important;
+    line-height: 1.5 !important;
+  }
+  .faq p {
+    font-size: clamp(1rem, 4vw, 1.2rem) !important;
+    text-align: center;
+    padding: 0 15px;
+    margin-top: 30px !important;
+  }
+}
+/* Responsive Navigation & Hamburger */
+@media (max-width: 900px) {
+  .nav-links {
+    display: none;
+  }
+  .hamburger-menu {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 32px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 10001;
+    position: relative;
+    gap: 6px;
+  }
+  .hamburger-menu span {
+    display: block;
+    width: 32px;
+    height: 4px;
+    background: #fff;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+  .mobile-nav-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.95);
+    z-index: 10000;
+    transition: opacity 0.3s ease;
+  }
+  .mobile-nav-overlay.active {
+    display: block;
+    opacity: 1;
+  }
+  .mobile-nav-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+  }
+  .mobile-nav-links {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 30px 0;
+    width: 100%;
+    text-align: center;
+  }
+  .mobile-nav-links li {
+    margin: 18px 0;
+  }
+  .mobile-nav-links a {
+    color: #fff;
+    font-size: 1.5rem;
+    text-decoration: none;
+    padding: 12px 0;
+    display: block;
+    border-radius: 6px;
+    transition: background 0.2s;
+  }
+  .mobile-nav-links a:active,
+  .mobile-nav-links a:focus {
+    background: #222;
+  }
+  .mobile-nav-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: center;
+  }
+}
 /* @import url('./animations/loading-animation.css'); */
 
 /* Global Reset & Base Styles */
@@ -580,44 +739,56 @@ html {
   line-height: 1.4;
 }
 
-/* For 1st TV and vedio */
+/* For 1st TV and video - Responsive */
 .secImg {
   position: relative;
+  max-width: 100%;
+  margin: 0 auto;
 }
 .secImg img {
-  position:relative;
-    z-index: 10;
-    width:490px
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  object-fit: contain;
 }
 .secImg:hover {
   transform: scale(1.05) rotate(0.05deg);
 }
 .secImg video {
   position: absolute;
-    max-width: 360px;
-    top: 75px;
-    left: 65px;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  top: 75px;
+  left: 65px;
 }
-/*For 2nd TV and vedio */
-.imgno3{
-    position: relative;
+/* For 2nd TV and video - Responsive */
+.imgno3 {
+  position: relative;
+  max-width: 100%;
+  margin: 0 auto;
 }
-.imgno3 img{
-    position: relative;
-    padding-top: 50px;
-    height:408px;
-    width: 544px;
-    z-index: 10;
+.imgno3 img {
+  position: relative;
+  padding-top: 50px;
+  width: 100%;
+  max-width: 350px;
+  height: auto;
+  z-index: 10;
+  object-fit: contain;
 }
 .imgno3:hover {
   transform: scale(1.05) rotate(0.05deg);
 }
-.imgno3 video{
-    position: absolute;
-    height: 280px;
-    width: 350px;
-    top:65px;
-    left: 100px;
+.imgno3 video {
+  position: absolute;
+  width: 100%;
+  max-width: 250px;
+  height: auto;
+  top: 65px;
+  left: 100px;
 }
 
 /*Frequent ask question  */
